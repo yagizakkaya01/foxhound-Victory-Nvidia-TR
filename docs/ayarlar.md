@@ -40,8 +40,8 @@ Notlar:
 ## Frame Generation ne zaman açılır?
 
 - Oyun sakin yerlerde zaten **28–30 FPS**'te kalıyorsa açabilirsiniz. Görüntü 60 FPS gibi akar, NVIDIA Reflex de açılır.
-- 10–20 FPS'te açmanın faydası yok: oyun yine ağır çekimde akar, üstüne bir de gecikme eklenir.
-- RTX 40 serisi ve üstü bir kart, ayrıca açık GPU zamanlaması gerekir. FG 0,5–1,4 GB ek VRAM kullandığı için 8 GB kartlarda önerilmez.
+- 10–20 FPS'te gecikme hissedilir. Yine de 8 GB laptopta [performans ayarlarıyla](kurulum.md#6-performans-ayarları-8-çekirdek--16-iş-parçacıklı-işlemciler) taban ~15 FPS'e çıkınca FG açıkken oyun belirgin şekilde daha akıcı oldu (ekranda 25–55 FPS). Hızlı aksiyonda gecikme hâlâ fark edilir.
+- RTX 40 serisi ve üstü bir kart, ayrıca açık GPU zamanlaması gerekir. FG 0,5–1,4 GB ek VRAM kullanır. 8 GB kartta VRAM sıkışabilir, ama bizim RTX 4070 Laptop 8 GB testimizde (Series S, DLSS Performance) sorun çıkmadı.
 
 ## Further switches (ek anahtarlar)
 
@@ -51,7 +51,7 @@ Launcher'daki "further switches" kutusuna `İSİM=değer` biçiminde satırlar y
 
 | Anahtar | Sonuç |
 |---|---|
-| `WIDE_THREADS=8` | Doku yenilemeleri biraz hızlandı ama FPS değişmedi. Önerilmez. |
+| `WIDE_THREADS=8` | Doku yenilemeleri biraz hızlandı ama FPS değişmedi. Önerilmez. Bunun yerine daha az iş parçacığı işe yaradı, bkz. [Kurulum → Performans ayarları](kurulum.md#6-performans-ayarları-8-çekirdek--16-iş-parçacıklı-işlemciler). |
 | `TEXTURES_IN_PC=0` | Doku taşması durdu ama açık dünyada siyah ya da eksik dokular çıktı. Önerilmez. |
 | `LEVELS_ON_DEMAND=1` ("Detail on demand") | Belirgin bir fark olmadı. |
 
@@ -66,6 +66,7 @@ Oyun 30 FPS'e kilitli olduğu için alabileceğiniz en yüksek değer 30'dur. FP
 | RTX 4070 SUPER | Core i5-12600KF | 32 GB DDR4 | belirtilmemiş | prologda 10–15 FPS | Foxhound README |
 | RTX 3080 12 GB | Ryzen 7 5700X | 32 GB DDR4 | belirtilmemiş | ~15 FPS | Foxhound README |
 | RTX 4070 Laptop 8 GB | Ryzen 9 7940HS | 32 GB | Series S, DLSS Performance | ortalama 12–14 FPS, çatışmada daha düşük | Bizim ölçümümüz (v0.8.2) |
+| RTX 4070 Laptop 8 GB | Ryzen 9 7940HS | 32 GB | Series S, DLSS Performance, FG açık, [performans ayarları](kurulum.md#6-performans-ayarları-8-çekirdek--16-iş-parçacıklı-işlemciler) | taban ~15,5 FPS, ekranda 25–55 FPS | Bizim ölçümümüz (optimize derleme) |
 
 Kendi sonuçlarınızı issue olarak gönderirseniz tabloya ekleriz.
 

@@ -69,6 +69,57 @@ Ayarın tuttuğunu kontrol etmek için şu komutu çalıştırın. Sonuç ~55 GB
 
 Profili (Series S / Series X), Foxhound sürümünü ya da NVIDIA sürücüsünü değiştirdiğinizde derlemenin bir kısmı yeniden yapılır.
 
+## 6. Performans ayarları (8 çekirdek / 16 iş parçacıklı işlemciler)
+
+Bu ayarlar bir RTX 4070 Laptop 8 GB + Ryzen 9 7940HS laptopta tek tek ölçülerek bulundu. Aynı ayarlarla ikinci bir laptopta da benzer sonuç alındı. Aynı yerde sabit durup ölçünce taban FPS ~13'ten ~15,5'e çıktı. Frame Generation açıkken ekrandaki sayaç sahneye göre **25–55 FPS** arasında gezdi. Ayrıntılar: [readmet3xt-lab/foxhound#361](https://github.com/readmet3xt-lab/foxhound/issues/361).
+
+**Launcher:**
+
+| Ayar | Değer |
+|---|---|
+| Resolution | 1080p class (Series S) |
+| DLSS | Performance |
+| Frame Generation | **On (RTX 40 or later, needs DLSS)** |
+| Frame rate | 30 fps |
+| Texture loading | Auto |
+
+**Oyun içi:** Settings → Display → **Motion Blur Strength: 0**. Bulanıklık FG'nin ürettiği karelerde kötü görünüyor.
+
+**Further switches** kutusuna (satır atlamak için **Ctrl+Enter**; Enter oyunu başlatır):
+
+```
+WIDE_THREADS=4
+THIN_THREADS=5
+UNDER_THREADS=4
+VIEW_THREADS=4
+LAND_THREADS=2
+```
+
+| Anahtar | Varsayılan | Ne yapar |
+|---|---|---|
+| `WIDE_THREADS=4` | 6 | Doku/kopya yenileme yardımcıları. Azalınca çekirdek ve kilit kavgası azalıyor. 8 daha kötüydü, 3'te yenilemeler yine yavaşladı. |
+| `THIN_THREADS=5` | 8 | Komut listelerini çeviren iş parçacıkları. 8'den 5'e inince çağrı başına maliyet ~8 µs'den ~5,9 µs'ye düştü. |
+| `UNDER_THREADS=4`, `VIEW_THREADS=4` | 6 | Çoğu zaman boşta bekleyen havuzlar. Küçültünce işlemcideki kalabalık azalıyor. |
+| `LAND_THREADS=2` | 4 | Ekran kartının yazdıklarını geri taşıyan havuz. Aynı sebeple küçültüldü. |
+
+Bu beş anahtar resmi Foxhound sürümünde de çalışır. 6 çekirdekli işlemcide bunları eklemeyin ya da bir oturum deneyip karşılaştırın.
+
+**Yalnızca optimize derlemede** (resmi sürümde etkisizdir, yazılsa da zarar vermez):
+
+```
+PRIORITY_TIERS=2,1,0
+JOURNAL_SHORT=1
+SPARE_MOST_MB=512
+```
+
+| Anahtar | Ne yapar |
+|---|---|
+| `PRIORITY_TIERS=2,1,0` | Kareyi hazırlayan iş parçacığını en yükseğe, yardımcılarını bir alta, liste çeviricilerini normale koyar. Resmi sürümde hepsi aynı öncelikte. `2,1,-1` daha kötüydü. |
+| `JOURNAL_SHORT=1` | Yenilemelerdeki kilit beklemesini kısaltır: yenilemeler ~22'den ~17 ms'ye indi. |
+| `SPARE_MOST_MB=512` | Bellek baskısında liste tamponlarının her seferinde yeniden yaratılmasını önler. |
+
+**Denenip önerilmeyenler:** `GUARD_HOT=250` (FPS 8'e düştü), `SUBMIT_FRAMES=2` (FPS değişmedi, gecikme arttı), `INPLACE=1` (görüntüde siyah yırtılmalar), DLSS Ultra Performance (fark yok, sınır ekran kartı değil).
+
 ## Dosyaların yerleri
 
 | Ne | Nerede |
